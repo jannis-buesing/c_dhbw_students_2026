@@ -6,6 +6,7 @@
  */
 #include "minitest.h"
 #include "problems.h"
+#include <stdio.h>
 
 static void testIsLeapYear(void)
 {
