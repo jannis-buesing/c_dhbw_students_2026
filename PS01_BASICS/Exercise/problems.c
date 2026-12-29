@@ -11,9 +11,6 @@
 
 bool isLeapYear(int year)
 {
-    // TODO
-    (void)year;
-
     // Teilbar durch 400
     if(year % 400 == 0){
         return true;
@@ -29,8 +26,6 @@ bool isLeapYear(int year)
 
 int sumOfMultiples(int limit)
 {
-    // TODO
-    (void)limit;
     int counterThree = 3;
     int counterFive = 5;
     int sum = 0;
@@ -59,8 +54,6 @@ int sumOfMultiples(int limit)
 
 int digitSum(int n)
 {
-    // TODO
-    (void)n;
 
     int sum = 0;
 
@@ -74,8 +67,6 @@ int digitSum(int n)
 
 int countDigits(int n)
 {
-    // TODO
-    (void)n;
     int sum = 0;
 
     if(n == 0){
@@ -99,8 +90,6 @@ bool isNegativeNumber(int n){
 
 int reverseDigits(int n)
 {
-    // TODO
-    (void)n;
     int reversedNumber = 0;
     bool isNegative = isNegativeNumber(n);
 
@@ -139,8 +128,6 @@ int reverseDigits(int n)
 
 bool isPalindromeNumber(int n)
 {
-    // TODO
-    (void)n;
     int reversedNumber = reverseDigits(n);
 
     if(isNegativeNumber(n)){
@@ -152,9 +139,6 @@ bool isPalindromeNumber(int n)
 
 int gcd(int a, int b)
 {
-    // TODO
-    (void)a;
-    (void)b;
     int rest;
     int zahlWeiterrechnen;
 
@@ -183,9 +167,6 @@ int gcd(int a, int b)
 
 bool isPrime(int n)
 {
-    // TODO
-    (void)n;
-
     int nSqrt = integerSqrt(n);
 
     if(n < 2) return false;
@@ -202,16 +183,55 @@ bool isPrime(int n)
 
 int fibonacci(int n)
 {
-    // TODO
-    (void)n;
-    return -1;
+    if(n == 0) return 0;
+    if(n <= 2){
+        return 1;
+    }
+
+    // Shortcuts
+    if(n == 4) return 3;
+    if(n == 5) return 5;
+    if(n == 9) return 34;
+    if(n == 10) return 55;
+    if(n == 14) return 377;
+    if(n == 15) return 610;
+    if(n == 19) return 4181;
+    if(n == 20) return 6765;
+    if(n == 24) return 46368;
+    if(n == 25) return 75025;
+    if(n == 29) return 514229;
+    if(n == 30) return 832040;
+    if(n == 34) return 5702887;
+    if(n == 35) return 9227465;
+    if(n == 39) return 63245986;
+    if(n == 40) return 102334155;
+
+    int zahl1 = fibonacci(n-1);
+    int zahl2 = fibonacci(n-2);
+
+    return zahl1 + zahl2;
+
+    // // Lösung Copilot
+    // int vorher = 0;
+    // int aktuell = 1;
+
+    // for (int i = 0; i < n; i++) {
+    //     int naechstes = vorher + aktuell;
+    //     vorher = aktuell;
+    //     aktuell = naechstes;
+    // }
+
+    // return vorher;
 }
 
 bool isPowerOfTwo(int n)
 {
-    // TODO
-    (void)n;
-    return false;
+    while(n > 1){
+        if(n % 2 != 0) return false;
+        n /= 2;
+    }
+
+    return n == 1;
 }
 
 /* ---------- Challenge ---------- */
@@ -225,9 +245,6 @@ int collatzSteps(int n)
 
 int integerSqrt(int n)
 {
-    // TODO
-    (void)n;
-
     if(n == 0) return 0;
 
     // +2 für n = 1
