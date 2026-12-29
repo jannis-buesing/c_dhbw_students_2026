@@ -155,25 +155,49 @@ int gcd(int a, int b)
     // TODO
     (void)a;
     (void)b;
-    int rest = b;
-    int zahlWeiterrechnen = a;
+    int rest;
+    int zahlWeiterrechnen;
 
-    if(a < b){
-        do
-        {    
-            rest = zahlWeiterrechnen % rest;
-            zahlWeiterrechnen = zahlWeiterrechnen / rest;
-        } while (rest != 0);
-        }
+    if(a <= b){
+        rest = a;
+        zahlWeiterrechnen = b;
+    } else if(a > b){
+        rest = b;
+        zahlWeiterrechnen = a;
+    }
 
-    return -1;
+    printf("%d, %d\n", a, b);
+
+    while (rest != 0)
+    {
+        int restTemp = rest;
+        rest = zahlWeiterrechnen % rest;
+        zahlWeiterrechnen = restTemp;
+
+        printf("Rest: %d\n", rest);
+        printf("zahlWeiterrechnen: %d\n", zahlWeiterrechnen);
+    }
+
+    return zahlWeiterrechnen;
 }
 
 bool isPrime(int n)
 {
     // TODO
     (void)n;
-    return false;
+
+    int nSqrt = integerSqrt(n);
+
+    if(n < 2) return false;
+
+    for(int i = 2; i <= nSqrt; i++){
+        // printf("n: %d, i: %d\n", n, i);
+        if(n % i == 0){
+            return false;
+        }
+    }
+
+    return true;
 }
 
 int fibonacci(int n)
@@ -203,6 +227,27 @@ int integerSqrt(int n)
 {
     // TODO
     (void)n;
+
+    if(n == 0) return 0;
+
+    // +2 für n = 1
+    // /2, damit kein int overflow
+    int grenze = n / 2 + 2;
+
+    for(int i = 1; i <= grenze; i++){
+        int sqrtTemp = i * i;
+        if(n / sqrtTemp < 1){
+            return (i - 1);
+        }
+    }
+
+    // // Copilots Antwort
+    // int i = 1;
+    // while (i <= n / i) {
+    //     i++;
+    // }
+    // return i - 1;
+
     return -1;
 }
 
